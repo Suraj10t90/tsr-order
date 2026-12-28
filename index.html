@@ -1,0 +1,53 @@
+<!doctype html><html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TSR General Stores - Order</title><meta name="robots" content="noindex"><style>
+*{box-sizing:border-box}body{margin:0;background:#dad6cc;font-family:ui-monospace,Menlo,Consolas,monospace;color:#111}
+#paper{max-width:520px;margin:0 auto;background:#fffdf8;min-height:100vh;padding:14px 14px 150px}
+h1{font-size:22px;text-align:center;margin:6px 0 2px;letter-spacing:1px}.c{text-align:center;color:#5c5b57;font-size:14px}
+.rule{border-top:2px dashed #111;margin:12px 0}.soft{border-color:#9b9a94}
+input,textarea{width:100%;font:inherit;font-size:18px;padding:12px;border:2px solid #111;border-radius:3px;background:#fffdf8;margin:6px 0}
+button{font:inherit;font-weight:700;font-size:18px;border:2px solid #111;border-radius:3px;background:#fffdf8;color:#111;padding:12px 14px}
+button.k{background:#111;color:#fff;width:100%;font-size:20px;padding:16px}
+#cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0}#cats button{white-space:nowrap;font-size:15px;padding:8px 12px}#cats button.on{background:#111;color:#fff}
+.it{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:2px dashed #9b9a94}
+.ph{width:72px;height:72px;border:1.5px solid #9b9a94;background:#eceae3;object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:30px;color:#9b9a94}
+.nm{flex:1;min-width:0}.nm b{font-size:17px;display:block}.nm span{font-size:14px;color:#5c5b57}.pr{font-weight:700;font-size:18px}
+.q{display:flex;align-items:center;gap:6px}.q button{width:42px;height:42px;padding:0;font-size:22px}.q i{font-style:normal;font-weight:700;min-width:26px;text-align:center;font-size:18px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#111;padding:10px}#bar div{max-width:520px;margin:0 auto}
+#tot{color:#fff;display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:2px 4px 8px}#bar button{background:#fffdf8;color:#111;width:100%}
+.lang{position:absolute;right:10px;top:10px;font-size:13px;padding:6px 8px}.hide{display:none}.big{font-size:20px;font-weight:700;text-align:center;margin:30px 0 10px}
+</style></head><body><div id="paper"><button class="lang" onclick="lang()">English / తెలుగు</button>
+<h1 id="shop"></h1><div class="c" id="place"></div><div class="rule"></div>
+<div id="who"><div class="big" data-t="hello"></div><input id="name" maxlength="40"><input id="phone" inputmode="tel" maxlength="13"><button class="k" onclick="signin()" data-t="start"></button></div>
+<div id="shopping" class="hide"><div id="cats"></div><div id="list"></div><div class="rule soft"></div><textarea id="note" rows="2" maxlength="150"></textarea></div>
+<div id="done" class="hide"><div class="big" data-t="sent"></div><div class="c" data-t="pay" style="font-size:16px"></div><div class="rule"></div><button class="k" onclick="again()" data-t="again"></button></div>
+</div><div id="bar" class="hide"><div><div id="tot"><span id="cnt"></span><span id="sum"></span></div><button onclick="send()" data-t="send"></button></div></div>
+<script>
+var U="https://bwwubliocfheeimpufnk.supabase.co",K="sb_publishable_2S3rQkiQX1BxwvHtd3k8rw_blc5twTR",P={};
+function api(q){return fetch(U+"/rest/v1/"+q,{headers:{apikey:K}}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function rpc(f,b){return fetch(U+"/rest/v1/rpc/"+f,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function photos(){document.querySelectorAll("img[data-p]").forEach(function(e){var id=e.dataset.p;if(P[id]){if(P[id]!=1)e.src=P[id];return}P[id]=1;
+api("product_photos?select=b64&id=eq."+id).then(function(r){if(r[0]){P[id]="data:image/jpeg;base64,"+r[0].b64;document.querySelectorAll('img[data-p="'+id+'"]').forEach(function(x){x.src=P[id]})}})})}
+var T={te:{hello:"మీ పేరు, ఫోన్ నంబర్ ఇవ్వండి",name:"పేరు",phone:"ఫోన్ నంబర్",start:"మొదలుపెట్టు",send:"ఆర్డర్ పంపు",sent:"ఆర్డర్ పంపబడింది!",pay:"షాపులో సరుకు తీసుకునేటప్పుడు డబ్బు చెల్లించండి.",again:"ఇంకో ఆర్డర్",note:"ఏదైనా చెప్పాలా? (ఐచ్ఛికం)",items:"వస్తువులు",all:"అన్నీ",bad:"పేరు, 10 అంకెల ఫోన్ నంబర్ ఇవ్వండి",fail:"పంపడం కుదరలేదు. మళ్ళీ ప్రయత్నించండి.",down:"షాపు లిస్ట్ ఇప్పుడు తెరుచుకోవడం లేదు. కాసేపటి తర్వాత ప్రయత్నించండి."},
+en:{hello:"Your name and phone number",name:"Name",phone:"Phone number",start:"Start",send:"Send order",sent:"Order sent!",pay:"Pay at the shop when you collect it.",again:"Another order",note:"Anything to tell us? (optional)",items:"items",all:"All",bad:"Give a name and a 10-digit phone number",fail:"Could not send. Try again.",down:"The shop list cannot be opened right now. Try again in a while."}};
+var L=localStorage.L||"te",D=null,C={},cat="";function t(k){return T[L][k]}
+function $(i){return document.getElementById(i)}
+function texts(){document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});$("name").placeholder=t("name");$("phone").placeholder=t("phone");$("note").placeholder=t("note");if(D){$("shop").textContent=L=="te"?D.shopTe:D.shop;$("place").textContent=D.place;draw()}}
+function lang(){L=L=="te"?"en":"te";localStorage.L=L;texts()}
+function signin(){var n=$("name").value.trim(),p=$("phone").value.replace(/\D/g,"");if(n.length<2||p.length<10){alert(t("bad"));return}localStorage.n=n;localStorage.p=p;show()}
+function show(){$("who").className="hide";$("done").className="hide";$("shopping").className="";draw()}
+function again(){C={};show()}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function draw(){if(!D)return;var cs=[""];D.items.forEach(function(i){if(cs.indexOf(i.cat)<0)cs.push(i.cat)});
+$("cats").innerHTML=cs.map(function(c){return'<button class="'+(c==cat?"on":"")+'" onclick="cat=\''+esc(c).replace(/'/g,"")+'\';draw()">'+(c?esc(c):t("all"))+"</button>"}).join("");
+$("list").innerHTML=D.items.filter(function(i){return!cat||i.cat==cat}).map(function(i){var q=C[i.id]||0,n=L=="te"?i.te:i.en;
+return'<div class="it">'+(i.photo?'<img class="ph" data-p="'+i.id+'">':'<div class="ph">'+esc(n.charAt(0))+"</div>")+'<div class="nm"><b>'+esc(n)+"</b><span>"+esc(i.pack)+(i.about?" · "+esc(i.about):"")+'</span><div class="pr">₹'+i.price+"</div></div>"+
+'<div class="q">'+(q?'<button onclick="add('+i.id+',-1)">−</button><i>'+q+"</i>":"")+'<button onclick="add('+i.id+',1)">+</button></div></div>'}).join("");
+var n=0,s=0;D.items.forEach(function(i){var q=C[i.id]||0;n+=q;s+=q*i.price});$("cnt").textContent=n+" "+t("items");$("sum").textContent="₹"+(Math.round(s*100)/100);
+$("bar").className=n&&$("shopping").className==""?"":"hide";photos()}
+function add(id,d){C[id]=Math.max(0,(C[id]||0)+d);if(!C[id])delete C[id];draw()}
+function send(){var items=Object.keys(C).map(function(k){return{id:+k,qty:C[k]}});if(!items.length)return;
+rpc("place_order",{p_name:localStorage.n,p_phone:localStorage.p,p_note:$("note").value,p_items:items}).then(function(r){
+if(typeof r=="number"){C={};$("note").value="";$("shopping").className="hide";$("bar").className="hide";$("done").className=""}else alert(t("fail"))}).catch(function(){alert(t("fail"))})}
+api("products?select=id,en,te,pack,cat,price,mrp,about,has_photo&active=eq.true&order=cat,en").then(function(items){
+rpc("shop_info",{}).then(function(s){D={shop:s.name,shopTe:s.name_te||s.name,place:s.place,items:items.map(function(i){i.photo=i.has_photo;i.te=i.te||i.en;return i})};texts();if(localStorage.n&&localStorage.p)show()})}).catch(function(){document.getElementById("who").innerHTML='<div class="big">'+t("down")+"</div>"});texts();
+</script></body></html>
