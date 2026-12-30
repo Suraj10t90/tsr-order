@@ -38,7 +38,7 @@ details summary{list-style:none;cursor:pointer}details summary::-webkit-details-
 @keyframes d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 </style></head><body><div id="paper">
 <img src="logo.svg" alt="TSR" style="display:block;width:52%;max-width:240px;margin:18px auto 6px"><h1 id="shop"></h1><div class="c" id="place"></div>
-<div class="seg" style="margin-top:10px"><button id="Lte" onclick="lang('te')">తెలుగు</button><button id="Len" onclick="lang('en')">English</button></div>
+<div class="seg" style="margin-top:10px"><button id="Lte" onclick="setLang('te')">తెలుగు</button><button id="Len" onclick="setLang('en')">English</button></div>
 <div id="state" class="hide"></div><div class="rule"></div>
 
 <div id="home">
@@ -108,13 +108,13 @@ big:"The file is too big. Send a smaller photo.",noread:"Could not read the list
 var S=localStorage,L=S.L||"te",D=null,C={},X=[],F=null,cat="",view="home",from="home",open=true,known={};
 function t(k){return T[L][k]}function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function money(n){return"₹"+(Math.round(n*100)/100)}
+function money(n){return"₹"+(Math.round(n*100)/100).toLocaleString("en-IN")}
 function h12(x){var p=x.split(":"),h=+p[0];return((h+11)%12+1)+":"+p[1]+(h<12?" AM":" PM")}
 function texts(){document.documentElement.lang=L;$("Lte").className=L=="te"?"on":"";$("Len").className=L=="en"?"on":"";
 document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});$("name").placeholder=t("name");$("phone").placeholder=t("phone");$("note").placeholder=t("note");
 if(D){$("shop").textContent=L=="te"?D.shopTe:D.shop;$("place").textContent=D.place;var s=$("state");s.className=open?"":"shut";s.innerHTML=esc(open?t("open"):t("shut"))+(D.taking?'<br><span style="font-weight:400;font-size:14px">'+esc(t("hours")+" "+h12(D.opens)+" – "+h12(D.closes))+"</span>":"");
 $("wayPick").disabled=!open;$("wayList").disabled=!open}$("acctB").textContent=S.tok?t("acctIn")+(S.n?" · "+S.n:""):t("acct");draw();mine();if(view=="acct")account()}
-function lang(l){L=l;S.L=L;texts()}
+function setLang(l){L=l;S.L=L;texts()}
 function go(v){if((v=="pick"||v=="list"||v=="check")&&!open){alert(t("closedNow"));v="home"}
 if(v=="check"){from=view=="list"?"list":"pick";if(!count()&&!X.length&&!F){alert(t("empty"));return}}
 view=v;["home","pick","list","check","done","login","acct"].forEach(function(i){$(i).className=i==v?"":"hide"});
