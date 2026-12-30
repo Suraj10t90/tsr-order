@@ -31,6 +31,9 @@ button.w{width:100%;margin-top:10px}
 .hide{display:none!important}.big{font-size:21px;font-weight:700;text-align:center;margin:26px 0 10px}
 .ord{border:2px solid #111;padding:12px;margin:10px 0}.ord .st{font-weight:700;font-size:18px}.ord .rdy{background:#111;color:#fff;padding:8px 10px;margin:-12px -12px 10px;font-weight:700;font-size:18px}
 #pic{display:block;max-width:100%;max-height:260px;margin:10px auto;border:1.5px solid #9b9a94}
+.owe{border:2px solid #111;padding:14px;margin:10px 0;text-align:center}.owe b{display:block;font-size:34px;margin-top:4px}.owe.clear{background:#111;color:#fff}
+.en{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1.5px dashed #9b9a94;font-size:16px}.en small{display:block;color:#5c5b57;font-size:13px}.en b{white-space:nowrap}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}.bl{font-size:15px;color:#5c5b57;padding:2px 0 2px 10px;display:flex;justify-content:space-between;gap:8px}
 .spin{text-align:center;font-size:18px;font-weight:700;margin:26px 0}.spin:after{content:"";display:inline-block;width:1.2em;text-align:left;animation:d 1.2s steps(4,end) infinite}
 @keyframes d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 </style></head><body><div id="paper">
@@ -41,8 +44,18 @@ button.w{width:100%;margin-top:10px}
 <div id="home">
   <button class="way k" id="wayPick" onclick="go('pick')"><b>›</b><span data-t="pick"></span><small data-t="pickNote"></small></button>
   <button class="way" id="wayList" onclick="go('list')"><b>›</b><span data-t="list"></span><small data-t="listNote"></small></button>
+  <button class="w" id="acctB" onclick="go(S.tok?'acct':'login')" data-t="acct"></button>
   <div id="mine"></div>
 </div>
+
+<div id="login" class="hide"><button class="back" onclick="go('home')" data-t="back"></button>
+  <div class="h" data-t="loginHead"></div><div class="note" data-t="loginNote"></div>
+  <label class="note" for="lp" data-t="phoneL"></label><input id="lp" inputmode="tel" maxlength="13" autocomplete="tel">
+  <label class="note" for="lpin" data-t="pinL"></label><input id="lpin" inputmode="numeric" maxlength="7" autocomplete="off" type="password">
+  <button class="k" id="loginB" onclick="login()" data-t="signin"></button>
+</div>
+
+<div id="acct" class="hide"><button class="back" onclick="go('home')" data-t="back"></button><div id="acctBody"><div class="spin" data-t="loading"></div></div></div>
 
 <div id="pick" class="hide"><button class="back" onclick="go('home')" data-t="back"></button><div id="cats"></div><div id="items"></div></div>
 
@@ -81,7 +94,7 @@ total:"మొత్తం",pay:"డబ్బు ఇప్పుడు కాద�
 sent:"ఆర్డర్ పంపబడింది!",sentNote:"సరుకు సిద్ధం అయ్యాక వాట్సాప్‌లో మెసేజ్ వస్తుంది. ఈ పేజీలో కూడా చూడవచ్చు.",home:"మొదటి పేజీ",next:"ముందుకు",items:"వస్తువులు",all:"అన్నీ",
 bad:"పేరు, 10 అంకెల ఫోన్ నంబర్ ఇవ్వండి",fail:"పంపడం కుదరలేదు. మళ్ళీ ప్రయత్నించండి.",down:"షాపు లిస్ట్ ఇప్పుడు తెరుచుకోవడం లేదు. కాసేపటి తర్వాత ప్రయత్నించండి.",
 open:"ఆర్డర్లు తీసుకుంటున్నాం",shut:"ఇప్పుడు ఆర్డర్లు తీసుకోవడం లేదు",hours:"ఆర్డర్ సమయం",closedNow:"షాపు ఇప్పుడు ఆర్డర్లు తీసుకోవడం లేదు.",
-mine:"మీ ఆర్డర్లు",sNEW:"అందింది · సిద్ధం చేస్తున్నాం",sREADY:"సిద్ధంగా ఉంది! వచ్చి తీసుకోండి",sBILLED:"తీసుకున్నారు · ధన్యవాదాలు",sCANCELLED:"రద్దు అయింది",order:"ఆర్డర్",
+acct:"నా ఖాతా · సైన్ ఇన్",acctIn:"నా ఖాతా",loginHead:"మీ ఖాతాలోకి",loginNote:"షాపు వారు ఇచ్చిన పిన్‌తో సైన్ ఇన్ చేయండి. మీ బాకీ, బిల్లులు, ఆర్డర్లు చూడవచ్చు. పిన్ లేకపోతే షాపులో అడగండి.",phoneL:"ఫోన్ నంబర్",pinL:"పిన్ (6 అంకెలు)",signin:"సైన్ ఇన్",wrong:"ఫోన్ నంబర్ లేదా పిన్ సరిపోలేదు.",locked:"చాలాసార్లు తప్పు పిన్. కాసేపటి తర్వాత ప్రయత్నించండి.",loading:"తెస్తున్నాం",hello:"నమస్కారం",owe:"మీరు షాపుకు ఇవ్వాల్సింది",clear:"బాకీ ఏమీ లేదు",adv:"మీ అడ్వాన్స్ షాపులో ఉంది",khata:"ఖాతా",bills:"బిల్లులు",orders:"ఆర్డర్లు",profile:"ప్రొఫైల్",out:"సైన్ అవుట్",kSALE:"బిల్లు",kPAY:"చెల్లించారు",kADJ:"పాత బాకీ",none:"ఇంకా ఏమీ లేదు.",asof:"షాపు పుస్తకం ప్రకారం",bill:"బిల్లు",custSince:"కస్టమర్ అయినప్పటి నుండి",fixNote:"పేరు లేదా నంబర్ మార్చాలంటే షాపులో చెప్పండి.",mine:"మీ ఆర్డర్లు",sNEW:"అందింది · సిద్ధం చేస్తున్నాం",sREADY:"సిద్ధంగా ఉంది! వచ్చి తీసుకోండి",sBILLED:"తీసుకున్నారు · ధన్యవాదాలు",sCANCELLED:"రద్దు అయింది",order:"ఆర్డర్",
 big:"ఫైల్ చాలా పెద్దది. చిన్న ఫోటో పంపండి.",noread:"లిస్ట్ చదవడం కుదరలేదు. స్పష్టమైన ఫోటోతో మళ్ళీ ప్రయత్నించండి, లేదా మీరే ఎంచుకోండి.",busy:"ఇప్పుడు లిస్ట్ చదవడం కుదరడం లేదు. మీరే ఎంచుకోండి.",empty:"ఇంకా ఏమీ ఎంచుకోలేదు.",listOnly:"మీ లిస్ట్ ఫోటో",pdfOk:"PDF ఎంచుకున్నారు",ready:"మీ ఆర్డర్ సిద్ధంగా ఉంది!"},
 en:{pick:"Pick yourself",pickNote:"Choose products with photos and prices",list:"Upload a list",listNote:"Send a photo of your written shopping list; we read it",back:"‹ Back",
 listHead:"Your shopping list",listHelp:"Take a photo of your handwritten list, or choose a photo or PDF from your phone. Telugu or English, either is fine.",choose:"Take photo / choose file",reading:"Reading your list",
@@ -90,7 +103,7 @@ total:"Total",pay:"Nothing to pay now. Pay at the shop when you collect, after t
 sent:"Order sent!",sentNote:"You will get a WhatsApp message when it is ready. You can also check on this page.",home:"First page",next:"Continue",items:"items",all:"All",
 bad:"Give a name and a 10-digit phone number",fail:"Could not send. Try again.",down:"The shop list cannot be opened right now. Try again in a while.",
 open:"Taking orders now",shut:"Not taking orders now",hours:"Order hours",closedNow:"The shop is not taking orders right now.",
-mine:"Your orders",sNEW:"Received · getting it ready",sREADY:"Ready! Come and collect",sBILLED:"Collected · thank you",sCANCELLED:"Cancelled",order:"Order",
+acct:"My account · sign in",acctIn:"My account",loginHead:"Your account",loginNote:"Sign in with the PIN the shop gave you to see what you owe, your bills and your orders. No PIN? Ask at the shop.",phoneL:"Phone number",pinL:"PIN (6 digits)",signin:"Sign in",wrong:"The phone number or PIN did not match.",locked:"Too many wrong tries. Try again in a while.",loading:"Loading",hello:"Hello",owe:"You owe the shop",clear:"Nothing to pay",adv:"Your advance with the shop",khata:"Khata",bills:"Bills",orders:"Orders",profile:"Profile",out:"Sign out",kSALE:"Bill",kPAY:"Paid",kADJ:"Old due",none:"Nothing yet.",asof:"As in the shop\u2019s book at",bill:"Bill",custSince:"Customer since",fixNote:"To change your name or number, tell the shop.",mine:"Your orders",sNEW:"Received · getting it ready",sREADY:"Ready! Come and collect",sBILLED:"Collected · thank you",sCANCELLED:"Cancelled",order:"Order",
 big:"The file is too big. Send a smaller photo.",noread:"Could not read the list. Try again with a clear photo, or pick yourself.",busy:"Lists cannot be read right now. Please pick yourself.",empty:"Nothing chosen yet.",listOnly:"Photo of your list",pdfOk:"PDF chosen",ready:"Your order is ready!"}};
 var S=localStorage,L=S.L||"te",D=null,C={},X=[],F=null,cat="",view="home",from="home",open=true,known={};
 function t(k){return T[L][k]}function $(i){return document.getElementById(i)}
@@ -100,13 +113,13 @@ function h12(x){var p=x.split(":"),h=+p[0];return((h+11)%12+1)+":"+p[1]+(h<12?" 
 function texts(){document.documentElement.lang=L;$("Lte").className=L=="te"?"on":"";$("Len").className=L=="en"?"on":"";
 document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t(e.dataset.t)});$("name").placeholder=t("name");$("phone").placeholder=t("phone");$("note").placeholder=t("note");
 if(D){$("shop").textContent=L=="te"?D.shopTe:D.shop;$("place").textContent=D.place;var s=$("state");s.className=open?"":"shut";s.innerHTML=esc(open?t("open"):t("shut"))+(D.taking?'<br><span style="font-weight:400;font-size:14px">'+esc(t("hours")+" "+h12(D.opens)+" – "+h12(D.closes))+"</span>":"");
-$("wayPick").disabled=!open;$("wayList").disabled=!open}draw();mine()}
+$("wayPick").disabled=!open;$("wayList").disabled=!open}$("acctB").textContent=S.tok?t("acctIn")+(S.n?" · "+S.n:""):t("acct");draw();mine();if(view=="acct")account()}
 function lang(l){L=l;S.L=L;texts()}
 function go(v){if((v=="pick"||v=="list"||v=="check")&&!open){alert(t("closedNow"));v="home"}
 if(v=="check"){from=view=="list"?"list":"pick";if(!count()&&!X.length&&!F){alert(t("empty"));return}}
-view=v;["home","pick","list","check","done"].forEach(function(i){$(i).className=i==v?"":"hide"});
+view=v;["home","pick","list","check","done","login","acct"].forEach(function(i){$(i).className=i==v?"":"hide"});
 if(v=="check"){$("name").value=$("name").value||S.n||"";$("phone").value=$("phone").value||S.p||""}
-draw();window.scrollTo(0,0);if(v=="home"||v=="done")mine()}
+draw();window.scrollTo(0,0);if(v=="home"||v=="done")mine();if(v=="acct")account()}
 function count(){var n=0;for(var k in C)n+=C[k];return n}
 function photos(){document.querySelectorAll("img[data-p]").forEach(function(e){var id=e.dataset.p;if(P[id]){if(P[id]!=1)e.src=P[id];return}P[id]=1;
 api("product_photos?select=b64&id=eq."+id).then(function(r){if(r[0]){P[id]="data:image/jpeg;base64,"+r[0].b64;document.querySelectorAll('img[data-p="'+id+'"]').forEach(function(x){x.src=P[id]})}})})}
@@ -147,6 +160,19 @@ rpc("order_status",{p_tokens:o}).then(function(r){var live=false,html=r.length?'
 if(x.status=="READY"&&known[x.id]&&known[x.id]!="READY"){try{if(window.Notification&&Notification.permission=="granted")new Notification(t("ready"));if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}}known[x.id]=x.status;
 var d=new Date(x.time);return'<div class="ord">'+(x.status=="READY"?'<div class="rdy">'+t("sREADY")+"</div>":"")+'<div class="ln"><span>'+t("order")+" #"+x.id+" · "+d.toLocaleDateString(L=="te"?"te-IN":"en-IN",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+"</span><span>"+money(x.total)+(x.extra&&x.status!="BILLED"?" +":"")+"</span></div>"+(x.status=="READY"?"":'<div class="st">'+t("s"+x.status)+"</div>")+"</div>"}).join(""):"";
 $("mine").innerHTML=html;$("mine2").innerHTML=view=="done"?html+'<div class="rule"></div>':"";clearTimeout(window.MT);if(live)window.MT=setTimeout(mine,15000)}).catch(function(){})}
+// ---- the customer's own account: phone number and the PIN from the shop
+function login(){var p=$("lp").value.replace(/\D/g,"").slice(-10),n=$("lpin").value.replace(/\D/g,"");if(p.length!=10||n.length<4){alert(t("wrong"));return}var b=$("loginB");b.disabled=true;
+rpc("customer_login",{p_phone:p,p_pin:n}).then(function(r){b.disabled=false;if(r&&r.ok){S.tok=r.token;S.n=r.name;S.p=p;$("lpin").value="";texts();go("acct")}else alert(t(r&&r.why=="locked"?"locked":"wrong"))}).catch(function(){b.disabled=false;alert(t("fail"))})}
+function logout(){var k=S.tok;delete S.tok;if(k)rpc("customer_logout",{p_token:k}).catch(function(){});texts();go("home")}
+function day(ms){return new Date(ms).toLocaleDateString(L=="te"?"te-IN":"en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function account(){if(!S.tok){go("login");return}rpc("customer_account",{p_token:S.tok}).then(function(a){if(!a||!a.ok){delete S.tok;texts();go("login");return}
+var d=a.data||{},b=+a.balance,h='<div class="big" style="margin-top:6px">'+t("hello")+", "+esc(a.name)+'</div>';
+h+='<div class="owe'+(b>0?"":" clear")+'">'+(b>0?t("owe"):b<0?t("adv"):t("clear"))+(b?"<b>"+money(Math.abs(b))+"</b>":"")+'</div><div class="c">'+t("asof")+" "+day(a.updated)+" "+new Date(a.updated).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+"</div>";
+h+='<div class="h">'+t("khata")+"</div>"+((d.entries||[]).map(function(e){var kind=t("k"+e.kind)||e.kind;return'<div class="en"><span>'+esc(kind)+(e.note?" · "+esc(e.note):"")+"<small>"+day(e.t)+"</small></span><b>"+(e.amount<0?"− ":"+ ")+money(Math.abs(e.amount))+"</b></div>"}).join("")||'<div class="note">'+t("none")+"</div>");
+h+='<div class="h">'+t("bills")+"</div>"+((d.bills||[]).map(function(x){return'<details class="en" style="display:block"><summary style="display:flex;justify-content:space-between;gap:10px"><span>'+t("bill")+" "+("000"+x.no).slice(-4)+(x.status=="CANCELLED"?" · "+t("sCANCELLED"):"")+"<small>"+day(x.t)+" · "+esc(x.pay)+"</small></span><b>"+money(x.total)+" ›</b></summary>"+(x.lines||[]).map(function(l){return'<div class="bl"><span>'+esc(L=="te"&&l.te?l.te:l.en)+" × "+l.qty+"</span><span>"+money(l.qty*l.rate)+"</span></div>"}).join("")+"</details>"}).join("")||'<div class="note">'+t("none")+"</div>");
+h+='<div class="h">'+t("orders")+"</div>"+((a.orders||[]).map(function(x){return'<div class="en"><span>'+t("order")+" #"+x.id+"<small>"+day(x.time)+" · "+t("s"+x.status)+"</small></span><b>"+money(x.total)+"</b></div>"}).join("")||'<div class="note">'+t("none")+"</div>");
+h+='<div class="h">'+t("profile")+'</div><div class="en"><span>'+t("name")+"</span><b>"+esc(a.name)+'</b></div><div class="en"><span>'+t("phoneL")+"</span><b>"+esc(a.phone)+"</b></div>"+(d.since?'<div class="en"><span>'+t("custSince")+"</span><b>"+day(d.since)+"</b></div>":"")+'<div class="note">'+t("fixNote")+'</div><button class="w" onclick="logout()">'+t("out")+"</button>";
+$("acctBody").innerHTML=h}).catch(function(){$("acctBody").innerHTML='<div class="note">'+t("fail")+"</div>"})}
 function info(){return rpc("shop_info",{}).then(function(s){if(D){D.taking=s.taking;D.opens=s.opens;D.closes=s.closes}var was=open;open=!!s.open;return s})}
 api("products?select=id,en,te,pack,cat,price,mrp,about,has_photo&active=eq.true&order=cat,en").then(function(items){
 return info().then(function(s){D={shop:s.name,shopTe:s.name_te||s.name,place:s.place,taking:s.taking,opens:s.opens,closes:s.closes,items:items.map(function(i){i.photo=i.has_photo;i.te=i.te||i.en;return i})};$("state").className="";texts()})}).catch(function(){$("home").innerHTML='<div class="big">'+t("down")+"</div>"});
